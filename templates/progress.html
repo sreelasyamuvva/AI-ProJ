@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Your progress{% endblock %}
+{% block content %}
+<main class="wrap page">
+  <h1>Your progress</h1>
+  <div class="stats">
+    <div><b>{{ sessions }}</b><span>Practice sessions</span></div>
+    <div><b>{{ active_days }}</b><span>Days practised</span></div>
+    <div><b>{{ current }}</b><span>Day streak<br><small>Longest: {{ longest }}</small></span></div>
+    <div><b>{{ improved }}</b><span>Sharper sentences</span></div>
+  </div>
+  <h2>Last 28 days</h2>
+  <div class="heat" role="img" aria-label="You practised on {{ active_28 }} of the last 28 days">
+    {% for d, n in cells %}<i class="{{ 'l3' if n >= 3 else ('l2' if n == 2 else ('l1' if n == 1 else '')) }}" title="{{ d.strftime('%d %b') }}: {{ n }} session{{ '' if n == 1 else 's' }}"></i>{% endfor %}
+  </div>
+  <p class="cap">{{ active_28 }} of the last 28 days. A streak counts every day with at least one session.</p>
+  <h2 style="margin-top:2.5rem">Sentence notebook</h2>
+  <p class="cap" style="margin-bottom:1rem">What you wrote, and the sharper version to learn from.</p>
+  {% if notes %}
+  {% for m, p in notes %}
+  <div class="note">
+    <small>{{ (m.created_at.replace(tzinfo=None) + off).strftime('%d %b %Y') }} · {{ p.topic or ('Voice chat' if p.kind == 'chat' else 'Practice') }}</small>
+    <p class="was">{{ m.text }}</p>
+    <p><span class="mark">{{ m.suggestion }}</span></p>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p>Nothing yet. Reply in a <a href="/group">group discussion</a> or a <a href="/chat">voice chat</a> and your sharper sentences are collected here.</p>
+  {% endif %}
+</main>
+{% endblock %}

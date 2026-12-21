@@ -15,9 +15,18 @@
     <a href="/group" {% if request.path.startswith('/group') %}aria-current="page"{% endif %}>Group discussion</a>
     <a href="/chat" {% if request.path.startswith('/chat') %}aria-current="page"{% endif %}>One-on-one</a>
     <a href="/slide" {% if request.path.startswith('/slide') %}aria-current="page"{% endif %}>Slides</a>
+    {% if me %}
+    <a href="/progress" {% if request.path == '/progress' %}aria-current="page"{% endif %}>Progress</a>
+    <a href="/history" {% if request.path.startswith('/history') %}aria-current="page"{% endif %}>History</a>
+    <form method="post" action="/logout" style="display:inline"><button class="navbtn" title="Signed in as {{ me.name }}">Log out</button></form>
+    {% else %}
+    <a href="/login" {% if request.path == '/login' %}aria-current="page"{% endif %}>Log in</a>
+    <a href="/signup" {% if request.path == '/signup' %}aria-current="page"{% endif %}>Sign up</a>
+    {% endif %}
   </nav>
 </header>
 {% block content %}{% endblock %}
 {% block foot %}{% endblock %}
+<script>document.cookie="tz="+(-new Date().getTimezoneOffset())+";path=/;max-age=31536000;SameSite=Lax"</script>
 </body>
 </html>

@@ -21,19 +21,24 @@ I am reviving this academic project: first getting it to run again, then making 
 ### What I changed
 
 - Moved to current Groq and Gemini models and the new `google-genai` library.
-- Fixed the dependencies and the bugs above.
+- Fixed the dependencies and the bugs above, and added clearer error messages.
 - Moved API keys and the Flask secret key to a `.env` file.
-- Added clearer error handling for group discussion.
-- Removed a duplicate file (`main.py`) and uploaded or generated files.
+- Redesigned the interface.
+- Made the app safe for several users at once: each user has their own chat history and audio files.
+- Added accounts: sign up, log in and log out, with hashed passwords.
+- Saved practice per account (text only, never voice recordings) with a history page and full transcripts.
+- Added a progress page: sessions, days practised, day streak, a 28-day activity grid and a sentence notebook.
+- Added sharper-sentence feedback to both group discussion and voice chat.
+- Added deleting individual chats with checkboxes, and deleting an account with all its data.
+- Added a Render deployment file (`render.yaml`).
 
-**Testing so far:** the main pages load, and group discussion works with a simulated AI reply. Voice conversation and slide processing have not yet been tested with real API keys.
+**Testing so far:** sign up, log in and saved history work in my own testing.
 
 ### Next
 
-- Give each user a separate chat history and audio file.
-- Give feedback on the user's spoken English.
-- Run user tests and redesign the main flows.
-- Build accounts and login, or remove those buttons.
+- Password reset by email and limits on repeated login attempts.
+- Run user tests with real learners and redesign the flows from what they show.
+- Track spoken English over time, clearly labelled as an estimate.
 
 ---
 
@@ -114,6 +119,12 @@ This feature is useful for quickly understanding academic or business presentati
 
 ---
 
+### 4. Accounts and Progress
+
+Each user has an account. Group discussions and voice chats are saved as text, so users can reread them or delete them one by one. The progress page shows practice sessions, days practised, the current streak and a notebook of every sentence the AI made sharper.
+
+---
+
 ## System Modules
 
 The project is organized around three major user-facing capabilities along with supporting application modules.
@@ -134,7 +145,7 @@ Handles user interactions with the platform, including:
 - Conversing with the AI
 - Uploading presentations
 - Accessing generated results
-- Receiving vocabulary and grammar suggestions in group discussions
+- Receiving a sharper version of their sentences in group discussions and voice chat
 
 ---
 
@@ -219,4 +230,8 @@ copy .env.example .env         # macOS/Linux: cp .env.example .env
 python app.py
 ```
 
-Add your own API keys to `.env`, then open http://127.0.0.1:5000
+Add your own API keys to `.env`, then open http://127.0.0.1:5000 and create an account. Locally the app stores accounts in a small `practice.db` file.
+
+## Deploying
+
+`render.yaml` is included for Render. Set `GROQ_API_KEY`, `DEEPGRAM_API_KEY` and `GEMINI_API_KEY` as environment variables in Render, and set `DATABASE_URL` to a hosted Postgres database, because Render's free disk is erased on every restart. `APP_PASSWORD` is optional and puts a password in front of the whole site.

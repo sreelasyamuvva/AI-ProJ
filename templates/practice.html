@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ p.topic or 'Voice chat' }}{% endblock %}
+{% block content %}
+<main class="wrap page">
+  <p><a href="/history">&larr; All practice</a></p>
+  <h1 style="margin:.6rem 0 1.5rem">{{ p.topic or 'One-on-one conversation' }}</h1>
+  <div class="thread" style="overflow:visible;padding:0">
+    {% for m in p.messages %}
+    <div class="msg {{ 'you' if m.speaker == 'you' }}" {% if m.speaker in ('ben','tony','steeve') %}style="--c:var(--{{ m.speaker }})"{% endif %}>
+      <div class="av">{{ 'AI' if m.speaker == 'ai' else m.speaker[0]|upper }}</div>
+      <div class="bub"><div class="who">{{ 'You' if m.speaker == 'you' else ('AI partner' if m.speaker == 'ai' else m.speaker|capitalize) }}</div><p>{{ m.text }}</p>
+      {% if m.suggestion %}<p style="margin-top:.5rem"><small>Sharper version</small><br><span class="mark" style="color:var(--ink)">{{ m.suggestion }}</span></p>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <form method="post" action="/history/delete" style="margin-top:2rem" onsubmit="return confirm('Delete this chat? This cannot be undone.')">
+    <input type="hidden" name="ids" value="{{ p.id }}"><button class="btn alt danger">Delete this chat</button>
+  </form>
+</main>
+{% endblock %}
