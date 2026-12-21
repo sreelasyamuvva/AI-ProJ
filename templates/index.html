@@ -13,11 +13,13 @@
 <script>
 const $=s=>document.querySelector(s), thread=$('#thread'), mic=$('#mic');
 let rec,chunks=[],stream;
-function add(who,text){
+function add(who,text,tip){
   const d=document.createElement('div');d.className='msg'+(who==='you'?' you':'');
   d.innerHTML='<div class="av"></div><div class="bub"><div class="who"></div><p></p></div>';
   d.querySelector('.av').textContent=who==='you'?'Y':'AI';d.querySelector('.who').textContent=who==='you'?'You':'AI partner';
-  d.querySelector('p').textContent=text;$('#hint')?.remove();thread.append(d);thread.scrollTop=thread.scrollHeight;
+  d.querySelector('p').textContent=text;
+  if(tip){const t=document.createElement('p');t.className='tip';t.innerHTML='<small>Sharper version</small><br><span class="mark"></span>';t.querySelector('.mark').textContent=tip;d.querySelector('.bub').append(t)}
+  $('#hint')?.remove();thread.append(d);thread.scrollTop=thread.scrollHeight;
 }
 function ui(s,msg){
   mic.className='mic '+(s==='idle'?'':s);mic.disabled=s==='busy';
@@ -39,7 +41,7 @@ async function send(){
   try{
     const d=await (await fetch('/chat/upload',{method:'POST',body:fd})).json();
     if(d.error){ui('idle',d.error==='No voice detected'?"We didn't hear anything. Move closer to the microphone and try again.":'Something went wrong: '+d.error);return}
-    add('you',d.message);add('ai',d.response);ui('idle');
+    add('you',d.message,d.suggestion);add('ai',d.response);ui('idle');
     new Audio(d.audio_url+'?t='+Date.now()).play().catch(()=>{});
   }catch{ui('idle','Something went wrong. Check the terminal running app.py for the error.')}
 }

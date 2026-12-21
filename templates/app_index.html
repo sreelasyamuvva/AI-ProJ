@@ -29,7 +29,7 @@
 <script>
 const $=s=>document.querySelector(s), thread=$('#thread');
 const SP={ben:['Ben','--ben'],tony:['Tony','--tony'],steeve:['Steeve','--steeve']};
-const post=(u,d)=>fetch(u,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.ok?r.json():Promise.reject());
+const post=(u,d)=>fetch(u,{method:'POST',body:new URLSearchParams(d)}).then(r=>r.status===401?(location.href='/login?next=/group',Promise.reject()):r.ok?r.json():Promise.reject());
 function add(who,text){
   const d=document.createElement('div'),sp=SP[who];
   d.className='msg'+(who==='you'?' you':'');

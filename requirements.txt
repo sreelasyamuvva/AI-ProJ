@@ -6,3 +6,6 @@ Pillow
 google-genai
 groq
 deepgram-sdk>=3,<4
+gunicorn
+flask-sqlalchemy
+psycopg2-binary

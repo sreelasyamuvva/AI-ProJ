@@ -166,3 +166,7 @@ uploads/
 uploaded_files/
 slide_images/
 static/output.wav
+
+# local database
+instance/
+*.db
